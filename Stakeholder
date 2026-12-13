@@ -1,0 +1,127 @@
+from flask import Flask, request, jsonify
+import sqlite3
+from datetime import datetime
+
+app = Flask(__name__)
+
+DATABASE = "lost_found.db"
+
+
+def get_db():
+    conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+# Create stakeholder feedback table
+def create_table():
+    conn = get_db()
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS stakeholder_feedback (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            feature TEXT NOT NULL,
+            feedback TEXT NOT NULL,
+            recommendation TEXT,
+            status TEXT DEFAULT 'Pending',
+            date_submitted TEXT
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+
+# 1. Submit stakeholder feedback
+@app.route('/stakeholder/feedback', methods=['POST'])
+def submit_feedback():
+
+    data = request.get_json()
+
+    feature = data.get('feature')
+    feedback = data.get('feedback')
+    recommendation = data.get('recommendation', '')
+
+    if not feature or not feedback:
+        return jsonify({
+            "message": "Feature and feedback are required"
+        }), 400
+
+    conn = get_db()
+
+    conn.execute("""
+        INSERT INTO stakeholder_feedback
+        (feature, feedback, recommendation, date_submitted)
+        VALUES (?, ?, ?, ?)
+    """, (
+        feature,
+        feedback,
+        recommendation,
+        datetime.now().isoformat()
+    ))
+
+    conn.commit()
+    conn.close()
+
+    return jsonify({
+        "message": "Stakeholder feedback submitted successfully"
+    }), 201
+
+
+# 2. View all stakeholder feedback
+@app.route('/stakeholder/feedback', methods=['GET'])
+def view_feedback():
+
+    conn = get_db()
+
+    records = conn.execute("""
+        SELECT * FROM stakeholder_feedback
+        ORDER BY id DESC
+    """).fetchall()
+
+    conn.close()
+
+    return jsonify([dict(row) for row in records])
+
+
+# 3. Update feedback review status
+@app.route('/stakeholder/feedback/<int:feedback_id>',
+           methods=['PUT'])
+def update_feedback(feedback_id):
+
+    data = request.get_json()
+    status = data.get('status')
+
+    allowed_statuses = [
+        "Pending", "Reviewed", "Implemented", "Rejected"
+    ]
+
+    if status not in allowed_statuses:
+        return jsonify({
+            "message": "Invalid review status"
+        }), 400
+
+    conn = get_db()
+
+    cursor = conn.execute("""
+        UPDATE stakeholder_feedback
+        SET status = ?
+        WHERE id = ?
+    """, (status, feedback_id))
+
+    conn.commit()
+    conn.close()
+
+    if cursor.rowcount == 0:
+        return jsonify({
+            "message": "Feedback record not found"
+        }), 404
+
+    return jsonify({
+        "message": "Feedback status updated successfully"
+    })
+
+
+if __name__ == '__main__':
+    create_table()
+    app.run(debug=True)
