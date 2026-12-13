@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrator dashboard | SmartFind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"></head><body data-page="admin">
+<div id="site-header"></div>
+<main class="page-shell"><div class="container"><div class="page-heading"><span class="eyebrow">SYSTEM MANAGEMENT</span><h1>Administrator dashboard</h1><p>Review ownership claims and view reported items.</p></div><div id="admin-content"><div id="admin-message"></div>
+<div class="dashboard-grid"><article class="metric-card"><div class="metric-top"><span>Total item reports</span><span class="metric-icon">▤</span></div><strong id="admin-items-count">0</strong><span>Lost and found reports</span></article><article class="metric-card"><div class="metric-top"><span>Pending claims</span><span class="metric-icon">◷</span></div><strong id="admin-pending-count">0</strong><span>Awaiting review</span></article></div>
+<section class="panel" style="margin-bottom:20px"><div class="panel-title"><h2>Ownership claims</h2></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Claimant</th><th>Email</th><th>Identifying details</th><th>Status</th><th>Decision</th></tr></thead><tbody id="admin-claims-table"></tbody></table></div></section>
+<section class="panel"><div class="panel-title"><h2>All item reports</h2></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Type</th><th>Location</th><th>Current status</th><th>Management</th></tr></thead><tbody id="admin-items-table"></tbody></table></div></section>
+</div></div></main><div id="site-footer"></div>
+<script src="../js/api.js"></script><script src="../js/main.js"></script></body></html>

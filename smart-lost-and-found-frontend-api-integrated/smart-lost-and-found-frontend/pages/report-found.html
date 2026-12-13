@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report found item | SmartFind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"></head><body data-page="found">
+<div id="site-header"></div><main class="page-shell"><div class="container"><div class="page-heading"><span class="eyebrow">CAMPUS ITEM REPORT</span><h1>Report a found item</h1><p>Help reunite an item with the person who owns it.</p></div>
+<section class="panel form-layout"><div id="form-message"></div><form id="item-form"><div class="form-grid">
+<div class="field"><label for="name">Item name <span>*</span></label><input id="name" name="name" placeholder="e.g. Black HP laptop" required maxlength="100"></div>
+<div class="field"><label for="category">Category <span>*</span></label><select id="category" name="category" required><option value="">Choose a category</option><option>Electronics</option><option>Documents</option><option>Clothing</option><option>Keys</option><option>Personal items</option><option>Books</option><option>Other</option></select></div>
+<div class="field full"><label for="description">Description <span>*</span></label><textarea id="description" name="description" placeholder="Describe the item. Avoid sharing every unique identifying detail publicly." required maxlength="1000"></textarea><span class="field-help">Share enough information to help others recognize the item. Keep private proof of ownership for the claim process.</span></div>
+<div class="field"><label for="location">Location found <span>*</span></label><input id="location" name="location" placeholder="e.g. Main library" required maxlength="120"></div>
+<div class="field"><label for="date">Date found <span>*</span></label><input id="date" name="date" type="date" required></div>
+</div><div class="form-actions"><button class="btn btn-primary btn-lg" type="submit">Submit report →</button><a class="btn btn-secondary" href="dashboard.html">Cancel</a></div></form></section></div></main><div id="site-footer"></div>
+<script src="../js/api.js"></script><script src="../js/main.js"></script></body></html>

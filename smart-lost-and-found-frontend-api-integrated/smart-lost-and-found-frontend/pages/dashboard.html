@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student dashboard | SmartFind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css"></head><body data-page="dashboard">
+<div id="site-header"></div>
+<main class="page-shell"><div class="container"><div class="page-heading"><span class="eyebrow">YOUR SMARTFIND SPACE</span><h1>Welcome back, <span id="welcome-name">there</span>.</h1><p>Keep track of your reports and ownership claims.</p></div>
+<div class="dashboard-grid"><article class="metric-card"><div class="metric-top"><span>My reports</span><span class="metric-icon">▤</span></div><strong id="my-report-count">0</strong><span>Reports submitted by you</span></article>
+<article class="metric-card"><div class="metric-top"><span>Lost reports</span><span class="metric-icon">⌕</span></div><strong id="my-lost-count">0</strong><span>Items you're looking for</span></article>
+<article class="metric-card"><div class="metric-top"><span>My claims</span><span class="metric-icon">✓</span></div><strong id="my-claim-count">0</strong><span>Ownership claims submitted</span></article>
+<article class="metric-card"><div class="metric-top"><span>Quick access</span><span class="metric-icon">＋</span></div><strong>3</strong><span>Ways to take action</span></article></div>
+<div class="dashboard-columns"><section class="panel"><div class="panel-title"><h2>My recent reports</h2><a class="btn btn-secondary btn-sm" href="browse-items.html">Browse all</a></div><div id="my-recent-items"></div></section>
+<aside class="panel"><div class="panel-title"><h2>Quick actions</h2></div><div class="quick-links"><a class="quick-link" href="report-lost.html"><span>⌕</span>Report lost item</a><a class="quick-link" href="report-found.html"><span>＋</span>Report found item</a><a class="quick-link" href="browse-items.html"><span>▤</span>Browse reports</a><a class="quick-link" href="browse-items.html?type=found"><span>✓</span>Find an item</a></div></aside></div></div></main><div id="site-footer"></div>
+<script src="../js/api.js"></script><script src="../js/main.js"></script></body></html>
